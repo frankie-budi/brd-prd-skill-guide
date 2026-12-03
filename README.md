@@ -18,7 +18,7 @@ Alurnya dua tahap dengan gate yang tetap dipegang orang: draf BRD → AI melengk
 
 ## Lihat halaman
 
-Buka lewat GitHub Pages: `https://<username>.github.io/brd-prd-skill-guide/` [TBD]
+Buka lewat GitHub Pages: https://frankie-budi.github.io/brd-prd-skill-guide/
 
 ## Pembagian peran
 
