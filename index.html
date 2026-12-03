@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className+=" js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Skill BRD PRD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1626);--ink:light-dark(#1a2333,#e6ebf4);--mut:light-dark(#4d5b73,#a9b5c9);--navy:#1f3864;--blue:light-dark(#2e5c8a,#7fb0e0);--card:light-dark(#edf1f8,#18233a);--line:light-dark(#bfcadb,#2c3b58);--green:light-dark(#2e7d32,#6fcf75);--red:light-dark(#c00000,#ff7a7a);--amber:light-dark(#c55a11,#f0a060);--band:light-dark(#1f3864,#14213d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Roboto,system-ui,Arial,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:900;color:var(--ink);margin-bottom:10px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.notice{background:light-dark(#fbeaea,#3a1517);color:var(--ink);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);font-size:15px}
+.notice b{color:var(--red)}
+.hero{background:var(--band);color:#fff}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:900;max-width:18ch}
+.hero .lead{font-size:18px;color:#d6e0f0;max-width:62ch;margin:14px 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;font-weight:700;text-decoration:none}
+.btn.pri{background:#fff;color:#1f3864}
+.btn.sec{border:1.5px solid #8fa8cf;color:#fff}
+.btn:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:34px}
+.stage{background:#ffffff;color:#1a2333;border-radius:10px;padding:18px;display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:4px 20px;align-items:center}.stage .row{grid-column:2;grid-row:1/span 3}.stage .after{grid-column:1/-1}
+.stage .tag{font-size:14px;font-weight:700;color:#2e5c8a}
+.stage h3{font-size:22px;color:#1f3864;margin:2px 0 14px}
+.row{display:grid;grid-template-columns:minmax(0,.9fr) auto minmax(0,1.5fr) auto minmax(0,1.1fr);align-items:stretch;gap:8px}
+.flow .box{border:1px solid #bfcadb;background:#edf1f8;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.35}
+.flow .box b{display:block;font-size:15px;color:#1f3864}
+.loop{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;border:1.5px dashed #2e5c8a;border-radius:8px;padding:8px}
+.flow .loop .box{background:#fff}
+.flow .box.ai b{color:#2e5c8a}
+.arr{align-self:center;color:#2e5c8a;font-weight:900;font-size:18px}
+.flow .box.gate{background:#e8f3e9;border:1.5px solid #2e7d32}
+.flow .box.gate b{color:#2e7d32}
+.after{margin-top:12px;font-size:14px;color:#4d5b73}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:6px max(5vw,16px)}
+.nav a{flex:none;padding:10px 12px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none;border-radius:6px}
+.nav a:hover,.nav a:focus-visible{background:var(--card)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card .fn{font-family:Roboto,monospace;font-weight:700;color:var(--blue);font-size:15px;overflow-wrap:anywhere}
+.muted{color:var(--mut)}
+.alt{background:var(--card)}
+.alt .card{background:var(--bg)}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700}
+.chat{display:grid;gap:10px;margin-top:6px}
+.msg{border-radius:10px;padding:12px 14px;font-size:15px;max-width:92%}
+.msg.you{background:var(--navy);color:#fff;justify-self:end}
+.msg.ai{background:var(--bg);border:1px solid var(--line)}
+.msg .who{display:block;font-size:13px;font-weight:700;opacity:.8;margin-bottom:2px}
+.sample{font-size:14px;color:var(--mut);margin-top:10px}
+.check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.col h3{display:flex;gap:10px;align-items:center}
+.pill{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;color:#fff;white-space:nowrap}
+.pill.g{background:#2e7d32}.pill.a{background:#c55a11}
+ul.list{margin:8px 0 0;padding-left:20px}
+ul.list li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--blue)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+details p{margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+footer{background:var(--band);color:#d6e0f0;font-size:14px}
+footer b{color:#fff}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.stage .row{grid-column:1;grid-row:auto}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.arr{transform:rotate(90deg);justify-self:center}.loop{grid-template-columns:minmax(0,1fr)}.loop .arr{transform:none}.grid2,.grid3,.check{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--blue);flex:none}}
+
+/* animasi */
+.flow .box{transition:background .35s,border-color .35s,box-shadow .35s,transform .35s}
+.js .flow .box.lit{border-color:#2e5c8a;box-shadow:0 0 0 3px rgba(46,92,138,.25);transform:translateY(-2px)}
+.js .flow .box.ai.lit{background:#dce8f6}
+.js .flow .gate.lit{background:#2e7d32;border-color:#2e7d32;color:#fff;box-shadow:0 0 0 4px rgba(46,125,50,.25)}
+.js .flow .gate.lit b{color:#fff}
+.js .flow .gate.lit b::after{content:" ✓"}
+.arr.lit{color:#c55a11}
+.loop .arr{animation:swap 1.6s ease-in-out infinite}
+@keyframes swap{0%,100%{transform:translateX(0)}50%{transform:translateX(3px) scale(1.15)}}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+.js .chat .msg{opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.js .chat .msg.in{opacity:1;transform:none}
+.typing{display:inline-flex;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);width:max-content}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.card,.stage{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(31,56,100,.14)}
+.btn{transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri:hover{background:#dce8f6}
+.btn.sec:hover{background:#fff;color:#1f3864}
+.nav a{transition:background .2s}
+.chip{transition:background .2s,border-color .2s}
+.chip:hover{background:var(--card);border-color:var(--blue)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .chat .msg{opacity:1;transform:none}}
+
+.atts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.att{font-size:12px;padding:3px 8px;border-radius:5px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3)}
+.att::before{content:"";display:inline-block;width:8px;height:10px;margin-right:6px;border:1.5px solid currentColor;border-radius:1px;vertical-align:-1px}
+/* Demo "Cara memasang" */
+.pd-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.pd-tab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Roboto,system-ui,sans-serif;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.pd-tab svg{width:20px;height:20px;flex:none}
+.pd-tab:hover{border-color:var(--blue)}
+.pd-tab[aria-selected=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy);font-weight:700}
+.pd-tab:focus-visible,.pd-steps button:focus-visible,.pd-play:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pd-note{margin:0 0 14px;padding:10px 14px;border-left:4px solid var(--amber);background:var(--bg);border-radius:6px;font-size:15px}
+.pd-note[hidden]{display:none}
+.pd-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.pd-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pd-steps button{position:relative;overflow:hidden;width:100%;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:15px/1.45 Roboto,system-ui,sans-serif;cursor:pointer;transition:border-color .25s,box-shadow .25s}
+.pd-steps button:hover{border-color:var(--blue)}
+.pd-steps .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-weight:700;transition:background .25s,color .25s}
+.pd-steps b{display:block;margin-bottom:2px}
+.pd-steps .d{display:block;color:var(--mut);font-size:14px}
+.pd-steps code,.pd-note code,.pd-foot code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--card);padding:.05em .35em;border-radius:4px}
+.pd-steps .done .n{background:var(--blue);border-color:var(--blue);color:#fff}
+.pd-steps .on button{border-color:var(--navy);box-shadow:0 4px 14px rgba(31,56,100,.12)}
+.pd-steps .on .n{background:var(--navy);border-color:var(--navy);color:#fff}
+.pd-steps .on button::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--blue);transform-origin:left;transform:scaleX(0)}
+.pd.run .pd-steps .on button::after{animation:pdBar var(--pd-ms,3600ms) linear forwards}
+@keyframes pdBar{to{transform:scaleX(1)}}
+.pd-view{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.pd-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+.pd-head svg{width:18px;height:18px}
+.pd-head span{margin-left:auto;font-weight:500;color:var(--mut)}
+.pd-art{min-height:300px;display:grid;place-items:center;padding:28px 22px;background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--line) 70%,transparent) 1px,transparent 0) 0 0/18px 18px,var(--card)}
+.pd-ctrl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.pd-play{min-height:36px;padding:0 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Roboto,system-ui,sans-serif;cursor:pointer}
+.pd-foot{margin:14px 0 0;font-size:14px;color:var(--mut)}
+
+/* Ilustrasi per langkah */
+.pa{width:100%;max-width:360px;display:grid;gap:12px;animation:paIn .35s ease}
+@keyframes paIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pa-crumb{font-size:13px;color:var(--mut);font-weight:500}
+.pa-crumb b{color:var(--ink)}
+.pa-card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 6px 18px rgba(31,56,100,.08)}
+.pa-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:7px;font-size:14px}
+.pa-ph{display:block;height:8px;border-radius:99px;background:var(--line);opacity:.7}
+.pa-dot{width:14px;height:14px;border-radius:4px;background:var(--line);flex:none}
+.pa-hit{position:relative;font-weight:700;color:var(--blue);animation:paHit 1.6s ease .5s both}
+.pa-hit .pa-dot{background:var(--blue)}
+@keyframes paHit{0%{background:transparent;box-shadow:none}40%,100%{background:color-mix(in srgb,var(--blue) 14%,var(--bg));box-shadow:0 0 0 2px var(--blue)}}
+.pa-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);padding:0 4px}
+.pa-tabs span{padding:8px 10px;font-size:14px;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.pa-tabs .pa-on{color:var(--blue);font-weight:700;animation:paTab .6s ease .5s both}
+@keyframes paTab{from{border-color:transparent}to{border-color:var(--blue)}}
+.pa-btn{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;background:var(--navy);color:#fff;font-size:14px;font-weight:700;animation:paPress .5s ease .4s both}
+@keyframes paPress{50%{transform:scale(.94)}}
+.pa-pop{animation:paIn .35s ease 1s both}
+.pa-drop{border:2px dashed var(--blue);border-radius:10px;padding:18px;text-align:center;display:grid;gap:10px;justify-items:center;background:var(--bg);font-size:13px;color:var(--mut)}
+.pa-file{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:7px;background:var(--navy);color:#fff;font:700 13px ui-monospace,Consolas,monospace;animation:paDrop .7s cubic-bezier(.3,1.4,.5,1) .4s both}
+@keyframes paDrop{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+.pa-file i,.pa-fold i{width:12px;height:14px;border:1.5px solid currentColor;border-radius:2px;flex:none}
+.pa-bar{width:100%;height:6px;border-radius:99px;background:var(--card);overflow:hidden}
+.pa-bar i{display:block;height:100%;width:100%;background:var(--green);transform-origin:left;animation:paFill 1.2s ease 1.1s both}
+@keyframes paFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pa-ok{color:var(--green);font-weight:700;animation:paIn .3s ease 2.3s both}
+.pa-x{display:grid;grid-template-columns:auto auto auto;align-items:center;justify-content:center;gap:16px}
+.pa-ic{display:grid;justify-items:center;gap:6px;font:600 12px ui-monospace,Consolas,monospace;color:var(--ink)}
+.pa-ic span{width:56px;height:66px;border-radius:6px;background:var(--navy);color:#fff;display:grid;place-items:end center;padding-bottom:8px;font:700 11px Roboto,sans-serif}
+.pa-ic.fold span{background:var(--blue);border-radius:4px 12px 6px 6px;animation:paIn .4s ease 1s both}
+.pa-ic.fold{animation:paIn .4s ease 1s both}
+.pa-arr{font-size:22px;font-weight:900;color:var(--amber);animation:paNudge 1s ease-in-out .4s infinite}
+@keyframes paNudge{50%{transform:translateX(4px)}}
+.pa-fold{display:inline-flex;align-items:center;gap:6px;font:600 12px ui-monospace,Consolas,monospace;color:var(--mut);animation:paIn .3s ease 1.5s both}
+.pa-field{display:grid;gap:4px;font-size:12px;color:var(--mut)}
+.pa-field div{padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pa-field div em{font-style:normal;display:inline-block;overflow:hidden;vertical-align:bottom;white-space:nowrap;animation:paType 1s steps(18) both}
+.pa-field:nth-child(2) div em{animation-delay:.5s}.pa-field:nth-child(3) div em{animation-delay:1s}
+@keyframes paType{from{max-width:0}to{max-width:100%}}
+.pa-done{display:grid;justify-items:center;gap:14px}
+.pa-check{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:900;animation:paPop .5s cubic-bezier(.3,1.6,.5,1) .2s both}
+@keyframes paPop{from{transform:scale(0)}to{transform:scale(1)}}
+.pa-msg{justify-self:stretch;background:var(--navy);color:#fff;border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:14px;animation:paIn .35s ease .9s both}
+@media(max-width:800px){.pd-body{grid-template-columns:minmax(0,1fr)}.pd-view{position:static;order:-1}.pd-art{min-height:250px}}
+@media(prefers-reduced-motion:reduce){.pa,.pa *,.pd-steps .on button::after{animation:none!important}}
+/* Mock jendela aplikasi (digambar sendiri, perkiraan tampilan) */
+.pd-art{position:relative;padding:16px;min-height:0;display:block;place-items:normal}
+.mk{--mk-bg:#fff;--mk-side:#f7f7f7;--mk-ink:#1f1f1f;--mk-mut:#6b6b6b;--mk-line:#e3e3e3;--mk-acc:#1f1f1f;--mk-acc-ink:#fff;--mk-hl:#ececec;--mk-r:8px;
+ height:300px;display:grid;grid-template-rows:auto minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--mk-bg);color:var(--mk-ink);box-shadow:0 10px 28px rgba(31,56,100,.14);font:12px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;animation:paIn .3s ease}
+.mk-claude{--mk-bg:#faf9f5;--mk-side:#f2f0e8;--mk-ink:#2b2a26;--mk-mut:#75736b;--mk-line:#e4e1d6;--mk-acc:#c6613f;--mk-hl:#e9e5d9}
+.mk-chatgpt{--mk-bg:#ffffff;--mk-side:#f9f9f9;--mk-ink:#0d0d0d;--mk-mut:#6e6e6e;--mk-line:#e5e5e5;--mk-acc:#0d0d0d;--mk-hl:#ececec;--mk-r:99px}
+.mk-gemini{--mk-bg:#ffffff;--mk-side:#f0f4f9;--mk-ink:#1f1f1f;--mk-mut:#5f6368;--mk-line:#dde3ea;--mk-acc:#0b57d0;--mk-hl:#d3e3fd;--mk-r:99px}
+.mk-copilot{--mk-bg:#fbf9f6;--mk-side:#f3efe9;--mk-ink:#1b1a19;--mk-mut:#6a655f;--mk-line:#e6e0d8;--mk-acc:#4b4bd6;--mk-hl:#e8e3dc;--mk-r:10px}
+.mk-files{--mk-bg:#ffffff;--mk-side:#f3f6fa;--mk-ink:#1b1b1b;--mk-mut:#616161;--mk-line:#e1e5ea;--mk-acc:#0067c0;--mk-hl:#cce4f7;--mk-r:4px}
+.mk-bar{display:flex;align-items:center;gap:5px;padding:7px 10px;background:var(--mk-side);border-bottom:1px solid var(--mk-line)}
+.mk-bar i{width:9px;height:9px;border-radius:50%;background:#d6d3cc}
+.mk-bar span{margin-left:8px;flex:1;max-width:60%;padding:2px 10px;border-radius:99px;background:var(--mk-bg);color:var(--mk-mut);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-body{position:relative;display:grid;grid-template-columns:28% minmax(0,1fr);min-height:0}
+.mk-body.mk-full{grid-template-columns:minmax(0,1fr)}
+.mk-side{display:flex;flex-direction:column;gap:2px;padding:10px 7px;background:var(--mk-side);border-right:1px solid var(--mk-line);min-height:0;overflow:hidden}
+.mk-side .mk-logo{display:flex;align-items:center;gap:6px;padding:2px 6px 8px;font-weight:700}
+.mk-side .mk-logo svg{width:15px;height:15px}
+.mk-it{display:flex;align-items:center;gap:7px;padding:6px 7px;border-radius:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-it::before{content:"";width:10px;height:10px;border-radius:3px;border:1.5px solid currentColor;opacity:.55;flex:none}
+.mk-it.on{background:var(--mk-hl);font-weight:600}
+.mk-me{margin-top:auto;display:flex;align-items:center;gap:7px;padding:6px 7px;border-radius:7px}
+.mk-me i{width:18px;height:18px;border-radius:50%;background:var(--mk-acc);opacity:.85;flex:none}
+.mk-main{position:relative;padding:12px 14px;display:flex;flex-direction:column;gap:9px;min-height:0;overflow:hidden}
+.mk-h{font-size:15px;font-weight:700}
+.mk-sub{color:var(--mk-mut);font-size:11px;margin-top:-6px}
+.mk-ph{display:block;height:7px;border-radius:99px;background:var(--mk-line)}
+.mk-it .mk-ph{flex:1}
+.mk-tabs{display:flex;gap:14px;border-bottom:1px solid var(--mk-line)}
+.mk-tabs span{padding:5px 1px;color:var(--mk-mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.mk-tabs .on{color:var(--mk-ink);font-weight:600;border-color:var(--mk-ink)}
+.mk-gemini .mk-tabs .on{color:var(--mk-acc);border-color:var(--mk-acc)}
+.mk-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mk-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:var(--mk-r);background:var(--mk-acc);color:var(--mk-acc-ink);font-weight:600;white-space:nowrap}
+.mk-btn.ghost{background:var(--mk-bg);color:var(--mk-ink);border:1px solid var(--mk-line)}
+.mk-card{border:1px solid var(--mk-line);border-radius:9px;padding:9px 10px;display:grid;gap:6px;background:var(--mk-bg)}
+.mk-row{display:flex;align-items:center;gap:8px}
+.mk-row .mk-ph{flex:1}
+.mk-tog{width:24px;height:14px;border-radius:99px;background:var(--mk-acc);position:relative;flex:none}
+.mk-tog::after{content:"";position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:#fff}
+.mk-input{margin-top:auto;border:1px solid var(--mk-line);border-radius:14px;padding:9px 12px;color:var(--mk-mut);background:var(--mk-bg);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.mk-hello{margin:auto 0 0;font-size:17px;text-align:center;color:var(--mk-ink)}
+.mk-field{display:grid;gap:3px;font-size:11px;color:var(--mk-mut)}
+.mk-field div{border:1px solid var(--mk-line);border-radius:6px;padding:5px 8px;color:var(--mk-ink);background:var(--mk-bg);white-space:nowrap;overflow:hidden}
+.mk-field em{font-style:normal;display:inline-block;overflow:hidden;vertical-align:bottom;white-space:nowrap;animation:paType 1s steps(18) .4s both}
+.mk-field+.mk-field em{animation-delay:.9s}.mk-field+.mk-field+.mk-field em{animation-delay:1.4s}
+.mk-pop{position:absolute;z-index:3;min-width:130px;padding:4px;border:1px solid var(--mk-line);border-radius:9px;background:var(--mk-bg);box-shadow:0 8px 22px rgba(0,0,0,.14);display:grid;gap:1px}
+.mk-pop div{padding:6px 9px;border-radius:6px;white-space:nowrap}
+.mk-pop .hl{background:var(--mk-hl);font-weight:600}
+.mk-shade{position:absolute;inset:0;z-index:3;background:rgba(0,0,0,.28);display:grid;place-items:center;padding:12px}
+.mk-modal{width:min(300px,100%);background:var(--mk-bg);border-radius:12px;padding:12px;display:grid;gap:9px;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.mk-drop{border:1.5px dashed var(--mk-line);border-radius:9px;padding:12px;display:grid;justify-items:center;gap:7px;color:var(--mk-mut);font-size:11px}
+.mk-zip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:6px;border:1px solid var(--mk-line);background:var(--mk-side);color:var(--mk-ink);font:600 11px ui-monospace,Consolas,monospace;animation:paDrop .7s cubic-bezier(.3,1.4,.5,1) .3s both}
+.mk-zip::before{content:"";width:9px;height:11px;border:1.5px solid currentColor;border-radius:2px}
+.mk-load{width:100%;height:4px;border-radius:99px;background:var(--mk-line);overflow:hidden}
+.mk-load i{display:block;height:100%;background:var(--mk-acc);transform-origin:left;animation:paFill 1s ease .8s both}
+.mk-end{display:flex;justify-content:flex-end;gap:6px}
+.mk-msg{align-self:flex-end;max-width:80%;padding:7px 11px;border-radius:14px;background:var(--mk-hl)}
+.mk-ans{display:grid;gap:5px;animation:paIn .35s ease .8s both}
+.mk-chip{justify-self:start;display:inline-flex;gap:5px;align-items:center;padding:2px 8px;border-radius:99px;border:1px solid var(--mk-line);color:var(--mk-mut);font-size:10.5px}
+.mk-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:#2e7d32}
+.mk-file{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:4px}
+.mk-file::before{content:"";width:12px;height:14px;border-radius:2px;background:#f2c94c;flex:none}
+.mk-file.zip::before{background:#7a8aa3}
+.late{animation:paIn .3s ease 1.35s both}
+.tg{transition:box-shadow .2s,filter .2s,background .2s}
+.tg.press{box-shadow:0 0 0 2px var(--blue)}
+.mk-btn.tg.press{filter:brightness(.88)}
+.mk-cur{position:absolute;left:0;top:0;z-index:6;width:18px;height:18px;pointer-events:none;transition:transform .85s cubic-bezier(.4,.1,.2,1)}
+.mk-cur svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.mk-cur.clk::after{content:"";position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:2px solid var(--blue);animation:mkRip .5s ease-out forwards}
+@keyframes mkRip{from{transform:scale(.3);opacity:1}to{transform:scale(1.7);opacity:0}}
+@media(max-width:600px){.pd-art{padding:10px}.mk{height:270px;font-size:10.5px}.mk-body{grid-template-columns:30% minmax(0,1fr)}.mk-main{padding:9px 10px}.mk-h{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.mk,.mk *{animation:none!important}.mk-cur{transition:none}}
+
+.btn.more{background:transparent;border:0;color:#fff;font:700 16px Roboto,system-ui,sans-serif;cursor:pointer;gap:8px;padding:0 6px;text-decoration:underline;text-underline-offset:4px}
+.btn.more .i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid #fff;font:700 12px Georgia,serif;text-decoration:none}
+.btn.more:hover{color:#d6e0f0;transform:none}
+.mbg{position:fixed;inset:0;z-index:50;background:rgba(15,22,38,.55);display:grid;place-items:center;padding:16px}
+.mbg[hidden]{display:none}
+.mbox{position:relative;width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:14px;padding:clamp(20px,3vw,32px);box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .3s ease}
+.mbox h2{margin-bottom:10px}
+.mx{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.mx:focus-visible,.btn.more:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+.mcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.mc h3{font-size:17px;margin:8px 0 6px}
+.mc p{margin:0;font-size:15px}
+.mn{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700}
+.mfoot{margin:0;color:var(--mut)}
+.mbox b{white-space:nowrap}
+@media(max-width:700px){.mcards{grid-template-columns:minmax(0,1fr)}}
+
+.disc{padding-block:18px;border-top:1px solid var(--line)}
+.disc-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:transparent;color:var(--ink);font:500 15px Roboto,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.disc-btn .i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid #c00000;color:#c00000;font:700 12px Roboto,sans-serif;text-decoration:none}
+.disc-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mbox-sm{width:min(560px,100%)}
+</style>
+</head>
+<body>
+
+
+<header class="hero band">
+ <div class="wrap">
+  <h1>Skill BRD & PRD untuk asisten AI</h1>
+  <p class="lead">Dua skill ini membantu BP dan PO menyusun BRD dan PRD dengan format yang sama, sekaligus mengecek apakah isinya sudah lengkap.</p>
+  <div class="btns">
+   <button type="button" class="btn more" id="moreBtn" aria-haspopup="dialog"><span class="i" aria-hidden="true">i</span>Pelajari lebih lanjut</button>
+   <a class="btn pri" href="#unduh">Unduh skill</a>
+   <a class="btn sec" href="#pasang">Cara memasang</a>
+  </div>
+
+  <div class="flow" aria-label="Alur dua tahap BRD lalu PRD">
+   <div class="stage">
+    <div class="tag">Tahap 1</div>
+    <h3>BRD dengan skill brd-assistant</h3>
+    <div class="row">
+     <div class="box"><b>Input bisnis + draf BRD</b>Masalah, tujuan, catatan rapat, dan draf BRD dari BP</div>
+     <div class="arr" aria-hidden="true">→</div>
+     <div class="loop">
+      <div class="box ai"><b>AI melengkapi</b>ke format 23 section</div>
+      <div class="arr" aria-hidden="true">⇄</div>
+      <div class="box"><b>BP mengecek</b>lalu merapikan isinya</div>
+     </div>
+     <div class="arr" aria-hidden="true">→</div>
+     <div class="box gate"><b>Gate: BRD sign‑off</b>Diajukan BP, ditandatangani user, stakeholder atau sponsor</div>
+    </div>
+   </div>
+   <div class="stage">
+    <div class="tag">Tahap 2</div>
+    <h3>PRD dengan skill prd-assistant</h3>
+    <div class="row">
+     <div class="box"><b>BRD signed‑off + draf PRD</b>BRD jadi dasar, draf PRD dari PO</div>
+     <div class="arr" aria-hidden="true">→</div>
+     <div class="loop">
+      <div class="box ai"><b>AI melengkapi</b>ke format 6 bagian</div>
+      <div class="arr" aria-hidden="true">⇄</div>
+      <div class="box"><b>PO mengecek</b>dan memastikan ke Tech Lead bahwa fiturnya bisa dibuat</div>
+     </div>
+     <div class="arr" aria-hidden="true">→</div>
+     <div class="box gate"><b>Gate: BP approval</b>Diajukan PO, disetujui BP</div>
+    </div>
+    <p class="after">Setelah PRD disetujui, technical design (RFC) dan coding dimulai.</p>
+   </div>
+  </div>
+ </div>
+</header>
+<div class="mbg" id="moreDlg" role="dialog" aria-modal="true" aria-labelledby="moreTitle" hidden>
+ <div class="mbox">
+  <button type="button" class="mx" id="moreClose" aria-label="Tutup">×</button>
+  <h2 id="moreTitle">Apa itu skill ini?</h2>
+  <p>Skill di sini maksudnya paket instruksi yang dipasang ke asisten AI. Ada dua: <b>brd-assistant</b> untuk BRD dan <b>prd-assistant</b> untuk PRD. Begitu terpasang, AI akan memakai format dan aturan yang sama setiap kali diminta menyusun atau mereview dokumen itu, jadi hasilnya tidak tergantung siapa yang menulis prompt.</p>
+  <div class="mcards">
+   <div class="mc"><span class="mn">1</span><h3>Mulai dari draf</h3><p>BP datang dengan draf BRD dan cerita bisnisnya, PO dengan draf PRD dan gambaran aplikasinya. AI merapikannya ke format standar dan menandai bagian yang masih kosong.</p></div>
+   <div class="mc"><span class="mn">2</span><h3>Dicek kelengkapannya</h3><p>Yang wajib hanya kelengkapan, yaitu semua section ada, Document Control terisi, dan sign-off atau approval tercatat. Soal kualitas isi, AI cuma memberi saran.</p></div>
+   <div class="mc"><span class="mn">3</span><h3>Keputusan tetap di orang</h3><p>BRD di-sign-off user, stakeholder atau sponsor. PRD disetujui BP, setelah PO memastikan ke Tech Lead bahwa fiturnya bisa dibuat.</p></div>
+  </div>
+  <p class="mfoot">Harapannya, review tidak perlu bolak-balik karena format dan kelengkapannya sudah diperiksa sejak awal.</p>
+ </div>
+</div>
+
+
+<nav class="nav" aria-label="Bagian halaman"><div class="wrap">
+ <a href="#unduh">Isi paket</a><a href="#pasang">Cara memasang</a><a href="#pakai">Cara memakai</a><a href="#cek">Yang dicek</a><a href="#ukuran">Ukuran project</a><a href="#faq">Tanya jawab</a>
+</div></nav>
+
+<section id="unduh" class="band"><div class="wrap">
+ <h2 class="rv">Isi paket</h2>
+ <p class="muted rv">Paketnya dua file zip, satu untuk tiap skill. Isinya sudah berbentuk folder yang bisa langsung diunggah.</p>
+ <div class="grid2" style="margin-top:16px">
+  <div class="card rv"><div class="fn">brd-assistant.zip</div><p style="margin-top:8px">Berisi file <b>SKILL.md</b> dengan aturan menyusun BRD, mulai dari 23 section, cara mengecek apakah antar section nyambung, sampai cara menulis komentar review.</p></div>
+  <div class="card rv"><div class="fn">prd-assistant.zip</div><p style="margin-top:8px">Berisi file <b>SKILL.md</b> dengan aturan menyusun PRD dalam 6 bagian. User story ditulis dengan pola Given-When-Then dan selalu dikaitkan ke requirement di BRD.</p></div>
+ </div>
+ <p style="margin-top:16px"><a class="btn pri" style="background:var(--navy);color:#fff" href="#" data-tbd="link repo GitHub" target="_blank" rel="noopener">Unduh skill (GitHub)</a></p>
+</div></section>
+
+<section id="pasang" class="band alt"><div class="wrap">
+ <h2 class="rv">Cara memasang</h2>
+ <p class="muted rv" style="max-width:72ch">Pilih asisten AI yang kamu pakai, lalu ikuti demonya. Kalau mau langsung ke langkah tertentu, klik saja langkahnya.</p>
+ <div class="pd rv" id="pd">
+  <div class="pd-tabs" role="tablist" aria-label="Asisten AI"><button type="button" role="tab" class="pd-tab" data-app="claude" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg>Claude</button><button type="button" role="tab" class="pd-tab" data-app="chatgpt" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg>ChatGPT</button><button type="button" role="tab" class="pd-tab" data-app="gemini" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#pd-lg-gemini-0-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#pd-lg-gemini-1-_R_0_)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#pd-lg-gemini-2-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="pd-lg-gemini-0-_R_0_" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="pd-lg-gemini-1-_R_0_" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="pd-lg-gemini-2-_R_0_" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg>Gemini</button><button type="button" role="tab" class="pd-tab" data-app="copilot" aria-selected="false" tabindex="-1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761" fill="url(#pd-lg-copilot-0-_R_0_)"></path><path d="M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761" fill="url(#pd-lg-copilot-1-_R_0_)"></path><path d="M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761" fill="url(#pd-lg-copilot-2-_R_0_)"></path><path d="M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761" fill="url(#pd-lg-copilot-3-_R_0_)"></path><defs><radialGradient cx="0" cy="0" gradientTransform="matrix(-9.77133 19.8405 38.9403 15.7727 12.674 0.587)" gradientUnits="userSpaceOnUse" id="pd-lg-copilot-0-_R_0_" r="1"><stop offset=".25" stop-color="#109df2"></stop><stop offset=".72" stop-color="#aad445"></stop><stop offset=".97" stop-color="#ffd400"></stop></radialGradient><radialGradient cx="0" cy="0" gradientTransform="matrix(-9.94414 20.7959 24.6537 12.5336 21.948 4.756)" gradientUnits="userSpaceOnUse" id="pd-lg-copilot-2-_R_0_" r="1"><stop offset=".07" stop-color="#8c48ff"></stop><stop offset=".5" stop-color="#f2598a"></stop><stop offset=".9" stop-color="#ffb152"></stop></radialGradient><linearGradient gradientUnits="userSpaceOnUse" id="pd-lg-copilot-1-_R_0_" x1="8.275" x2="8.177" y1="0.534" y2="17.776"><stop stop-color="#3dcbff"></stop><stop offset=".25" stop-color="#0588f7" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="pd-lg-copilot-3-_R_0_" x1="15.839" x2="15.829" y1="5.211" y2="9.907"><stop offset=".06" stop-color="#f8adfa"></stop><stop offset=".71" stop-color="#a86edd" stop-opacity="0"></stop></linearGradient></defs></svg>Copilot</button></div>
+  <p class="pd-note" id="pdNote" hidden></p>
+  <div class="pd-body">
+   <ol class="pd-steps" id="pdSteps" aria-label="Langkah memasang"></ol>
+   <div class="pd-view">
+    <div class="pd-head" id="pdHead"></div>
+    <div class="pd-art" id="pdArt" aria-hidden="true"></div>
+    <div class="pd-ctrl"><span id="pdCap" aria-live="polite"></span><button type="button" class="pd-play" id="pdPlay" aria-pressed="false">Jeda</button></div>
+   </div>
+  </div>
+  <p class="pd-foot">Letak menu bisa berubah setiap kali aplikasinya diperbarui. Kalau tidak ketemu, cari menu bernama <strong>Skills</strong>. Di Claude letaknya di Settings lalu Customize, di ChatGPT di Plugins, di Gemini di Customise, dan di Copilot ada di dalam agent. Untuk Gemini, ekstrak dulu unduhannya lalu unggah foldernya.</p>
+ </div>
+ <div class="grid2" style="margin-top:20px">
+  <div class="card rv">
+   <h3>Kalau menu Skills tidak ada</h3>
+   <p>Beberapa jenis akun belum bisa mengunggah skill. Untuk sementara, lampirkan saja file zip-nya, atau file SKILL.md dari hasil ekstrak, di chat, lalu minta AI memakainya untuk menyusun BRD.</p>
+  </div>
+  <div class="card rv">
+   <h3>BRD atau PRD?</h3>
+   <p>Kalau permintaannya masih umum, misalnya "bantu tulis requirement", AI akan menanyakan dulu dokumen mana yang dimaksud. Gampangnya, BRD menjelaskan kenapa bisnis butuh sesuatu, PRD menjelaskan bagaimana aplikasinya harus bekerja.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="pakai" class="band"><div class="wrap">
+ <h2 class="rv">Cara memakai</h2>
+ <p class="muted rv" style="max-width:70ch">Contoh di bawah memakai kasus rekaan, yaitu approval diskon khusus di kasir toko.</p>
+ <div class="grid2" style="margin-top:16px">
+  <div class="card rv">
+   <h3>1. BP menyusun BRD</h3>
+   <div class="chat">
+    <div class="msg you"><span class="who">BP</span>Lengkapi draf BRD untuk approval diskon khusus di kasir. Saat ini kasir harus telepon kepala toko dan antrean jadi panjang. Ukuran project Medium.<span class="atts"><span class="att">Notulen_rapat_12Nov.docx</span><span class="att">Draf_BRD_Diskon_v0.3.docx</span></span></div>
+    <div class="msg ai"><span class="who">AI</span>Saya pakai draf v0.3 sebagai dasar, lalu saya lengkapi dari notulen. Ada tiga hal yang belum saya temukan, yaitu siapa sponsornya, berapa batas diskon yang perlu approval, dan target waktu prosesnya. Untuk sementara saya tandai [TBC].</div>
+    <div class="msg ai"><span class="who">AI</span>Versi 0.4 sudah jadi. Business Rules dan Process Flows saya tambahkan dari notulen karena di draf belum ada. Sign-off belum tercatat. Dua hal yang mungkin perlu dicek lagi: tujuan nomor 2 belum ada target waktunya, dan belum jelas apa yang terjadi kalau kepala toko tidak merespons.</div>
+   </div>
+   <p class="sample">Drafnya tidak harus rapi. Setelah dicek BP, BRD diajukan untuk sign-off ke user, stakeholder atau sponsor.</p>
+  </div>
+  <div class="card rv">
+   <h3>2. PO menyusun PRD</h3>
+   <div class="chat">
+    <div class="msg you"><span class="who">PO</span>Lengkapi draf PRD untuk layar approval di aplikasi kasir, mengacu ke BRD yang sudah di-sign-off.<span class="atts"><span class="att">BRD_Diskon_v1.0_signed.pdf</span><span class="att">Draf_PRD_Approval_v0.2.docx</span></span></div>
+    <div class="msg ai"><span class="who">AI</span>Draf PRD sudah saya lengkapi. User story sekarang terhubung ke requirement BRD, contohnya US-003 ke BR-002. BR-005 dan BR-007 belum punya user story, jadi saya tambahkan. Bagian teknis dan NFR saya beri tanda [TBC] untuk dikonfirmasi ke Tech Lead.</div>
+    <div class="msg ai"><span class="who">AI</span>Hasil cek kelayakan teknis dan approval BP belum tercatat. Satu lagi, belum ada penjelasan apa yang terjadi kalau jaringan toko putus saat kasir menunggu approval.</div>
+   </div>
+   <p class="sample">BRD yang sudah di-sign-off ikut dilampirkan bersama draf PRD. Setelah cek kelayakan dicatat, PO membawa PRD ke BP untuk disetujui.</p>
+  </div>
+ </div>
+ <div class="card rv" style="margin-top:20px">
+  <h3>Untuk mereview dokumen yang sudah ada</h3>
+  <p>Lampirkan BRD atau PRD yang sudah jadi, lalu minta AI mereviewnya. AI akan mengecek kelengkapan, melihat apakah antar section nyambung (misalnya setiap tujuan punya requirement), lalu menulis komentar yang langsung menyebut masalahnya dan apa yang perlu diperbaiki.</p>
+ </div>
+</div></section>
+
+<section id="cek" class="band alt"><div class="wrap">
+ <h2 class="rv">Yang dicek oleh skill</h2>
+ <p class="muted rv" style="max-width:70ch">Yang wajib hanya kelengkapan. Untuk kualitas isi, skill cuma memberi saran, dan keputusan mau dipakai atau tidak ada di penulis dan approver.</p>
+ <div class="check" style="margin-top:16px">
+  <div class="card col rv">
+   <h3>Completeness Check <span class="pill g">Wajib</span></h3>
+   <p class="muted rv">Sifatnya ada atau tidak ada.</p>
+   <ul class="list">
+    <li>Semua section yang dibutuhkan ada. Kalau ada yang tidak relevan, tetap dicantumkan dengan tanda N/A dan alasan singkat.</li>
+    <li>Document Control terisi, yaitu judul, versi, status, penulis dan tanggal.</li>
+    <li>Untuk BRD, minimal satu sign-off dari user, stakeholder atau sponsor sudah tercatat di section 22.</li>
+    <li>Untuk PRD, approval BP dan hasil cek kelayakan teknis sudah tercatat.</li>
+   </ul>
+  </div>
+  <div class="card col rv">
+   <h3>Content Advisor <span class="pill a">Saran</span></h3>
+   <p class="muted rv">Tidak menghalangi dokumen maju ke tahap berikutnya.</p>
+   <ul class="list">
+    <li>Untuk BRD, apakah tujuannya terukur, aturan bisnis dan pengecualiannya sudah ditulis, isinya fokus ke kebutuhan bisnis dan bukan solusi teknis, ada gambaran skenario terburuk, dan jelas apa yang dipantau setelah rilis.</li>
+    <li>Untuk PRD, apakah setiap user story nyambung ke requirement BRD, acceptance criteria bisa diuji QA, dan kondisi error atau kasus khusus sudah dibahas.</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section id="ukuran" class="band"><div class="wrap grid2">
+ <div>
+  <h2 class="rv">Ukuran project menentukan section BRD</h2>
+  <p>Tidak semua project perlu 23 section. Tabel ini hanya patokan. Kalau ragu, biarkan section-nya ada dengan catatan singkat, daripada dihapus lalu ternyata dibutuhkan.</p>
+  <div class="scroll rv" style="margin-top:12px">
+   <table class="stack">
+    <thead><tr><th>Ukuran</th><th>Contoh</th><th>Section BRD</th></tr></thead>
+    <tbody>
+     <tr><td data-l="Ukuran"><b>Small</b></td><td data-l="Contoh">Tool internal, enhancement kecil</td><td data-l="Section">1–5, 8, 16, 17</td></tr>
+     <tr><td data-l="Ukuran"><b>Medium</b></td><td data-l="Contoh">Fitur baru, perubahan proses</td><td data-l="Section">Small + 6, 7, 9, 10, 15</td></tr>
+     <tr><td data-l="Ukuran"><b>Large</b></td><td data-l="Contoh">Sistem baru, program regulasi</td><td data-l="Section">Semua 23 section</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+ <div>
+  <div class="card rv">
+   <h3>23 section BRD</h3>
+   <div class="chips">
+    <span class="chip">1 Document Control</span><span class="chip">2 Executive Summary</span><span class="chip">3 Business Objectives</span><span class="chip">4 Project Scope</span><span class="chip">5 Stakeholder</span><span class="chip">6 As-Is</span><span class="chip">7 To-Be</span><span class="chip">8 Business Requirements</span><span class="chip">9 Business Rules</span><span class="chip">10 Process Flows</span><span class="chip">11 Data</span><span class="chip">12 Reporting</span><span class="chip">13 Non-Functional</span><span class="chip">14 Integration</span><span class="chip">15 Roles & Permissions</span><span class="chip">16 Acceptance & Success</span><span class="chip">17 Risks</span><span class="chip">18 Timeline</span><span class="chip">19 Glossary</span><span class="chip">20 Appendices</span><span class="chip">21 Impact Analysis</span><span class="chip">22 Approval / Sign-off</span><span class="chip">23 User Journey</span>
+   </div>
+  </div>
+  <div class="card rv" style="margin-top:16px">
+   <h3>6 bagian PRD</h3>
+   <div class="chips">
+    <span class="chip">1 Document Control</span><span class="chip">2 Why build it</span><span class="chip">3 What is it</span><span class="chip">4 Who is it for</span><span class="chip">5 How to build it</span><span class="chip">6 Glossary & Appendices</span>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section id="faq" class="band alt"><div class="wrap" style="max-width:860px;margin-inline:0 auto">
+ <h2 class="rv">Tanya jawab</h2>
+ <details class="rv"><summary>Apakah AI yang menyetujui BRD atau PRD?</summary><p>Tidak. Sign-off BRD tetap dari user, stakeholder atau sponsor, dan approval PRD dari BP.</p></details>
+ <details class="rv"><summary>Boleh dipakai di tim lain?</summary><p>Boleh, asal format BRD dan PRD-nya disepakati dulu bersama, supaya hasil dari tiap tim tetap seragam.</p></details>
+ <details class="rv"><summary>Data apa yang sebaiknya tidak dimasukkan?</summary><p>Data customer seperti nama, nomor telepon, alamat dan transaksi perorangan, juga data karyawan, password, dan angka keuangan yang rahasia. Kalau butuh contoh, pakai data yang sudah disamarkan.</p></details>
+ <details class="rv"><summary>Saya minta BRD, tapi skill-nya tidak terpakai.</summary><p>Cek dulu apakah skill sudah aktif. Kalau sudah, coba sebut langsung di permintaan, misalnya "pakai skill brd-assistant".</p></details>
+ <details class="rv"><summary>Format BRD di tim saya beda, bagaimana?</summary><p>Justru itu yang mau diseragamkan. Kalau ada bagian yang menurut tim kurang pas, sampaikan saja. Perbaikannya dilakukan di skill pusat, supaya semua tim tetap memakai versi yang sama.</p></details>
+</div></section>
+
+<section class="disc band"><div class="wrap">
+ <button type="button" class="disc-btn" id="discBtn" aria-haspopup="dialog"><span class="i" aria-hidden="true">!</span>Disclaimer</button>
+</div></section>
+
+<div class="mbg" id="discDlg" role="dialog" aria-modal="true" aria-labelledby="discTitle" hidden>
+ <div class="mbox mbox-sm">
+  <button type="button" class="mx" id="discClose" aria-label="Tutup">×</button>
+  <h2 id="discTitle">Disclaimer</h2>
+  <p>Skill ini membantu menyusun draf. Isinya tetap perlu dicek, dan sign-off serta approval tetap di orang. Jangan memasukkan data customer atau data rahasia ke AI.</p>
+ </div>
+</div>
+
+<footer class="band"><div class="wrap">
+ <p style="margin:0">Panduan Skill BRD &amp; PRD · dibuat oleh <b>Frankie Budi</b> dengan bantuan Claude AI · Desember 2026</p>
+</div></footer>
+
+<script>
+{
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement;
+if(!('IntersectionObserver' in window)||reduce){root.classList.remove('js')}
+else{
+ /* section muncul saat scroll */
+ const rvObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target;const sib=[...el.parentElement.children].filter(x=>x.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),4)*90+'ms';el.classList.add('in');rvObs.unobserve(el)}})},{threshold:.12});
+ document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+ /* chat muncul bergantian */
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const playChat=async chat=>{
+  for(const m of chat.querySelectorAll('.msg')){
+   if(m.classList.contains('ai')){const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';chat.insertBefore(t,m);await wait(900);t.remove()}
+   m.classList.add('in');await wait(500);
+  }
+ };
+ const chatObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){chatObs.unobserve(e.target);playChat(e.target)}})},{threshold:.35});
+ document.querySelectorAll('.chat').forEach(c=>chatObs.observe(c));
+ /* alur hero bergerak */
+ const seq=[];
+ document.querySelectorAll('.flow .stage').forEach(st=>{  const row=st.querySelector('.row');
+  [...row.children].forEach(ch=>{if(ch.classList.contains('loop')){[...ch.children].forEach(x=>seq.push(x))}else seq.push(ch)});
+ });
+ const all=[...document.querySelectorAll('.flow .box,.flow .arr')];
+ let i=0;
+ const step=()=>{
+  if(i>=seq.length){setTimeout(()=>{all.forEach(x=>x.classList.remove('lit'));i=0;setTimeout(step,600)},2400);return}
+  seq[i].classList.add('lit');i++;setTimeout(step,seq[i-1].classList.contains('arr')?350:700);
+ };
+ setTimeout(step,800);
+}
+}
+</script>
+<script>
+/* Demo "Cara memasang": langkah per asisten AI + ilustrasi sederhana */
+(function () {
+  var box = document.getElementById('pd');
+  if (!box) return;
+  var MS = 4200;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ZIP = '<code>brd-assistant.zip</code> atau <code>prd-assistant.zip</code>';
+
+  // Mock jendela tiap aplikasi: perkiraan tampilan, digambar sendiri. 0 = baris kosong (garis abu-abu).
+  var URL = { claude: 'claude.ai', chatgpt: 'chatgpt.com', gemini: 'gemini.google.com', copilot: 'copilot.microsoft.com', files: 'Downloads' };
+  var cur = '';
+  function ph(w) { return '<span class="mk-ph" style="width:' + w + '%"></span>'; }
+  function side(items, me) {
+    var lg = cur === 'files' ? '' : '<div class="mk-logo">' + logo(cur) + APPS[cur].name + '</div>';
+    return '<div class="mk-side">' + lg + items.map(function (x, i) {
+      if (!x) return '<div class="mk-it">' + ph(35 + (i * 17) % 40) + '</div>';
+      var cls = 'mk-it' + (x.charAt(0) === '*' || x.charAt(0) === '>' ? ' on' : '') + (x.charAt(0) === '>' ? ' tg' : '');
+      return '<div class="' + cls + '">' + x.replace(/^[*>]/, '') + '</div>';
+    }).join('') + (me ? '<div class="mk-me' + (me === '>' ? ' tg' : '') + '"><i></i>Frankie</div>' : '') + '</div>';
+  }
+  function win(app, o) {
+    cur = app;
+    return '<div class="mk mk-' + app + '"><div class="mk-bar"><i></i><i></i><i></i><span>' + (o.url || URL[app]) + '</span></div>' +
+      '<div class="mk-body' + (o.side ? '' : ' mk-full') + '">' + (o.side ? side(o.side, o.me) : '') +
+      '<div class="mk-main">' + o.main + '</div>' + (o.over || '') + '</div></div>';
+  }
+  function btn(t, cls) { return '<span class="mk-btn ' + (cls || '') + '">' + t + '</span>'; }
+  function tabs(items) {
+    return '<div class="mk-tabs">' + items.map(function (x) {
+      if (!x) return '<span>' + ph(100).replace('style="', 'style="display:inline-block;width:38px;') + '</span>';
+      return '<span class="' + (x.charAt(0) === '>' ? 'on tg' : x.charAt(0) === '*' ? 'on' : '') + '">' + x.replace(/^[*>]/, '') + '</span>';
+    }).join('') + '</div>';
+  }
+  function rows(n) { var h = ''; for (var i = 0; i < n; i++) h += '<div class="mk-card"><div class="mk-row">' + ph(30 + (i * 21) % 50) + '</div>' + ph(60 - i * 7) + '</div>'; return h; }
+  function pop(items, pos) {
+    return '<div class="mk-pop late" style="' + pos + '">' + items.map(function (x) {
+      return x ? '<div class="' + (x.charAt(0) === '*' ? 'hl' : '') + '">' + x.replace(/^\*/, '') + '</div>' : '<div>' + ph(70) + '</div>';
+    }).join('') + '</div>';
+  }
+  function modal(title, inner, late) {
+    return '<div class="mk-shade' + (late ? ' late' : '') + '"><div class="mk-modal"><b>' + title + '</b>' + inner + '</div></div>';
+  }
+  function drop(file, msg, b) {
+    return '<div class="mk-drop">' + msg + '<span class="mk-zip">' + file + '</span><div class="mk-load"><i></i></div></div><div class="mk-end">' + btn('Cancel', 'ghost') + btn(b, 'tg') + '</div>';
+  }
+  function chat(q, skill) {
+    return '<div class="mk-msg">' + q + '</div><div class="mk-ans"><span class="mk-chip">Skill ' + skill + '</span>' + ph(92) + ph(80) + ph(55) + '</div><div class="mk-input">Tulis pesan…</div>';
+  }
+  function field(l, v) { return '<div class="mk-field">' + l + '<div><em>' + v + '</em></div></div>'; }
+
+  var APPS = {
+    claude: {
+      name: 'Claude',
+      note: 'Skill di Claude memakai fitur eksekusi kode. Pastikan <strong>Code execution and file creation</strong> menyala di Settings → Capabilities.',
+      steps: [
+        ['Buka Settings', 'Klik nama akunmu di pojok kiri bawah (web atau desktop), lalu pilih <strong>Settings</strong>.', function () {
+          return win('claude', { side: ['New chat', 'Chats', 'Projects', 0, 0], me: '*', main: '<div class="mk-hello">Selamat pagi, Frankie</div><div class="mk-input">Ada yang bisa dibantu hari ini?</div>',
+            over: '<div class="mk-pop" style="left:6px;bottom:38px"><div class="hl tg">Settings</div><div>' + ph(70) + '</div><div>' + ph(55) + '</div></div>' });
+        }],
+        ['Masuk ke Customize', 'Di panel Settings, cari <strong>Customize</strong>. Letaknya di bagian bawah daftar.', function () {
+          return win('claude', { url: 'claude.ai/settings', side: [0, 0, 'Capabilities', 0, '>Customize'], main: '<div class="mk-h">Settings</div>' + rows(3) });
+        }],
+        ['Pilih tab Skills', 'Pindah ke tab <strong>Skills</strong>. Posisinya berdampingan dengan Connectors dan Plugins.', function () {
+          return win('claude', { url: 'claude.ai/customize', side: [0, 0, 'Capabilities', 0, '*Customize'], main: '<div class="mk-h">Customize</div>' + tabs(['Connectors', '>Skills', 'Plugins']) + rows(2) });
+        }],
+        ['Klik + Add, lalu Upload skill', 'Tombol <strong>+ Add</strong> ada di kanan atas. Dari pilihannya, ambil <strong>Upload skill</strong>.', function () {
+          return win('claude', { url: 'claude.ai/customize', side: [0, 0, 'Capabilities', 0, '*Customize'], main: '<div class="mk-top"><span class="mk-h">Customize</span>' + btn('+ Add', 'tg') + '</div>' + tabs(['Connectors', '*Skills', 'Plugins']) + rows(2),
+            over: pop(['*Upload skill', 0], 'right:12px;top:46px') });
+        }],
+        ['Unggah file zip', 'Tarik ' + ZIP + ' ke kolom <strong>Skill file</strong> tanpa diekstrak, lalu klik <strong>Upload</strong>. Skill langsung aktif. Mau pasang keduanya? Ulangi langkah 4 dan 5.', function () {
+          return win('claude', { url: 'claude.ai/customize', side: [0, 0, 'Capabilities', 0, '*Customize'], main: '<div class="mk-h">Customize</div>' + tabs(['Connectors', '*Skills', 'Plugins']) + rows(2),
+            over: modal('Upload skill', '<span class="mk-sub" style="margin:0">Skill file</span>' + drop('brd-assistant.zip', 'Tarik file .zip ke sini', 'Upload')) });
+        }]
+      ]
+    },
+    chatgpt: {
+      name: 'ChatGPT',
+      note: 'Menu Skills di ChatGPT baru ada di <em>workspace</em> <strong>Business, Enterprise, Healthcare, dan Edu</strong> yang memenuhi syarat, dan admin mungkin perlu mengizinkan unggahan. Akun Free dan Plus pribadi umumnya belum punya menu ini.',
+      steps: [
+        ['Buka Plugins, lalu Skills', 'Di <em>sidebar</em>, klik <strong>Plugins</strong>, kemudian pindah ke tab <strong>Skills</strong>.', function () {
+          return win('chatgpt', { side: ['New chat', 'Search chats', '>Plugins', 0, 0], me: 1, main: '<div class="mk-h">Plugins</div>' + tabs([0, '*Skills']) + rows(2) });
+        }],
+        ['Create, lalu Upload', 'Klik <strong>Create</strong> dan pilih <strong>Upload from your computer</strong>. Kalau opsi itu tidak muncul, berarti admin belum membuka izin unggah skill.', function () {
+          return win('chatgpt', { url: 'chatgpt.com/plugins', side: ['New chat', 'Search chats', '*Plugins', 0, 0], me: 1, main: '<div class="mk-top"><span class="mk-h">Plugins</span>' + btn('Create', 'tg') + '</div>' + tabs([0, '*Skills']) + rows(2),
+            over: pop(['*Upload from your computer', 0], 'right:12px;top:46px') });
+        }],
+        ['Pilih file zip', 'Pilih ' + ZIP + '. ChatGPT memindai file-nya dulu sebelum skill bisa dipakai.', function () {
+          return win('chatgpt', { url: 'chatgpt.com/plugins', side: ['New chat', 'Search chats', '*Plugins', 0, 0], me: 1, main: '<div class="mk-h">Plugins</div>' + tabs([0, '*Skills']) + rows(2),
+            over: modal('Upload skill', drop('prd-assistant.zip', 'Memindai file…', 'Done')) });
+        }],
+        ['Siap dipakai', 'Skill sudah aktif. Buka <em>chat</em> baru dan tulis permintaanmu.', function () {
+          return win('chatgpt', { side: ['>New chat', 'Search chats', 'Plugins', 0, 0], me: 1, main: chat('Pakai skill brd-assistant untuk merapikan draf BRD ini.', 'brd-assistant') });
+        }]
+      ]
+    },
+    gemini: {
+      name: 'Gemini',
+      note: 'Gemini menerima folder, bukan zip. Ekstrak dulu file unduhannya.',
+      steps: [
+        ['Ekstrak zip-nya', 'Ekstrak ' + ZIP + ' sampai muncul folder <strong>brd-assistant</strong> atau <strong>prd-assistant</strong> yang berisi <code>SKILL.md</code>.', function () {
+          return win('files', { side: ['Home', '*Downloads', 'Documents', 0], main: '<div class="mk-h">Downloads</div><div class="mk-file zip tg" style="background:var(--mk-hl)">brd-assistant.zip</div><div class="mk-file zip">prd-assistant.zip</div><div class="mk-file late">brd-assistant</div>',
+            over: pop(['Open', '*Extract All…', 0], 'left:46%;top:58px') });
+        }],
+        ['Buka Customise, lalu Skills', 'Di <em>sidebar</em> Gemini, klik <strong>Customise</strong>, lalu pilih tab <strong>Skills</strong>.', function () {
+          return win('gemini', { side: ['New chat', 0, 0, '>Customise'], me: 1, main: '<div class="mk-h">Customise</div>' + tabs([0, '*Skills']) + rows(2) });
+        }],
+        ['Create, lalu Upload', 'Klik <strong>Create</strong> dan pilih <strong>Upload</strong>.', function () {
+          return win('gemini', { side: ['New chat', 0, 0, '*Customise'], me: 1, main: '<div class="mk-top"><span class="mk-h">Customise</span>' + btn('Create', 'tg') + '</div>' + tabs([0, '*Skills']) + rows(2),
+            over: pop(['*Upload', 0], 'right:12px;top:46px') });
+        }],
+        ['Pilih foldernya', 'Arahkan ke folder hasil ekstrak (yang berisi <code>SKILL.md</code>), lalu klik <strong>Continue</strong>.', function () {
+          return win('gemini', { side: ['New chat', 0, 0, '*Customise'], me: 1, main: '<div class="mk-h">Customise</div>' + tabs([0, '*Skills']) + rows(2),
+            over: modal('Upload skill', drop('brd-assistant/', 'Folder berisi SKILL.md', 'Continue')) });
+        }],
+        ['Periksa, lalu Create', 'Gemini mengisi <strong>Name</strong>, <strong>Description</strong>, dan <strong>Instructions</strong> sendiri dari <code>SKILL.md</code>. Tidak perlu diubah, langsung klik <strong>Create</strong>.', function () {
+          return win('gemini', { side: ['New chat', 0, 0, '*Customise'], me: 1, main: '<div class="mk-top"><span class="mk-h">Skill baru</span>' + btn('Create', 'tg') + '</div>' + field('Name', 'brd-assistant') + field('Description', 'Menyusun dan mereview BRD') + field('Instructions', 'Diambil dari SKILL.md') });
+        }],
+        ['Siap dipakai', 'Skill muncul di daftar <strong>Installed</strong>. Coba di <em>chat</em> baru.', function () {
+          return win('gemini', { side: ['New chat', 0, 0, '*Customise'], me: 1, main: '<div class="mk-h">Customise</div>' + tabs([0, '*Skills']) + '<b>Installed</b><div class="mk-card tg"><div class="mk-row"><b>brd-assistant</b>' + ph(10) + '<span class="mk-tog"></span></div>' + ph(60) + '</div>' + rows(1) });
+        }]
+      ]
+    },
+    copilot: {
+      name: 'Copilot',
+      note: 'Di Copilot, skill disimpan di dalam <em>agent</em>. Satu agent cukup untuk dua skill, misalnya agent bernama <strong>BRD PRD Assistant</strong> yang berisi skill BRD dan PRD.',
+      steps: [
+        ['Agents, lalu New agent', 'Buka <strong>Agents</strong> di <em>sidebar</em>, lalu pilih <strong>New agent</strong>.', function () {
+          return win('copilot', { side: ['New chat', '*Agents', 0, 0], me: 1, main: '<div class="mk-top"><span class="mk-h">Agents</span>' + btn('+ New agent', 'tg') + '</div>' + rows(3) });
+        }],
+        ['Lewati pembuat otomatis', 'Di layar <strong>Build your own specialist agent</strong>, klik <strong>Skip</strong> supaya agent bisa diatur sendiri.', function () {
+          return win('copilot', { side: ['New chat', '*Agents', 0, 0], me: 1, main: '<div class="mk-top"><span></span>' + btn('Skip', 'ghost tg') + '</div><div class="mk-hello" style="margin:auto 0 0;font-size:15px">Build your own specialist agent</div><div class="mk-input">Jelaskan agent yang ingin dibuat…</div>' });
+        }],
+        ['Beri nama, lalu + Add', 'Ganti nama <strong>New Agent</strong>, contohnya jadi <strong>BRD PRD Assistant</strong>. Di bagian <strong>Skills</strong>, klik <strong>+ Add</strong> dan pilih unggah skill.', function () {
+          return win('copilot', { side: ['New chat', '*Agents', 0, 0], me: 1, main: field('Name', 'BRD PRD Assistant') + '<div class="mk-card">' + ph(50) + ph(80) + '</div><div class="mk-top"><b>Skills</b>' + btn('+ Add', 'ghost tg') + '</div>' + ph(40),
+            over: pop(['*Upload a skill', 0], 'right:12px;bottom:28px') });
+        }],
+        ['Unggah file zip', 'Pilih ' + ZIP + ', lalu klik <strong>Upload</strong>.', function () {
+          return win('copilot', { side: ['New chat', '*Agents', 0, 0], me: 1, main: field('Name', 'BRD PRD Assistant') + '<div class="mk-card">' + ph(50) + ph(80) + '</div>',
+            over: modal('Upload a skill', drop('brd-assistant.zip', 'Pilih file .zip', 'Upload')) });
+        }],
+        ['Create, lalu mulai chat', 'Klik <strong>Create</strong>, kemudian ngobrol dengan agent tersebut. Skill kedua bisa ditambahkan ke agent yang sama.', function () {
+          return win('copilot', { side: ['New chat', '*Agents', 0, 0], me: 1, main: '<div class="mk-top"><b>BRD PRD Assistant</b>' + btn('Create', 'tg') + '</div><div class="mk-top"><b>Skills</b></div><div class="mk-card"><div class="mk-row"><b>brd-assistant</b>' + ph(10) + '<span class="mk-tog"></span></div></div>' + ph(40) });
+        }]
+      ]
+    }
+  };
+
+  var tabsEl = [].slice.call(box.querySelectorAll('.pd-tab'));
+  var list = document.getElementById('pdSteps');
+  var art = document.getElementById('pdArt');
+  var head = document.getElementById('pdHead');
+  var cap = document.getElementById('pdCap');
+  var note = document.getElementById('pdNote');
+  var playBtn = document.getElementById('pdPlay');
+  var app = 'claude', idx = 0, timer = null, playing = !reduce, visible = true;
+  box.style.setProperty('--pd-ms', MS + 'ms');
+
+  var CURSOR = '<span class="mk-cur"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 1.5l12.5 7.2-5.6 1.3-2.6 5.6z" fill="#111" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg></span>';
+  var cTimers = [];
+  function pointAt() {
+    cTimers.forEach(clearTimeout); cTimers = [];
+    var c = art.querySelector('.mk-cur'), t = art.querySelectorAll('.tg'), tg = t[t.length - 1];
+    if (!c || !tg) { if (c) c.hidden = true; return; }
+    var a = art.getBoundingClientRect(), r = tg.getBoundingClientRect();
+    var x = r.left - a.left + Math.min(r.width / 2, 40), y = r.top - a.top + r.height * 0.6;
+    if (reduce) { c.style.transform = 'translate(' + x + 'px,' + y + 'px)'; tg.classList.add('press'); return; }
+    c.style.transition = 'none';
+    c.style.transform = 'translate(' + a.width * 0.72 + 'px,' + a.height * 0.9 + 'px)';
+    void c.offsetWidth; c.style.transition = '';
+    cTimers.push(setTimeout(function () { c.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }, 150));
+    cTimers.push(setTimeout(function () { c.classList.add('clk'); tg.classList.add('press'); }, 1050));
+  }
+  function pointAtNow() {
+    var c = art.querySelector('.mk-cur'), t = art.querySelectorAll('.tg'), tg = t[t.length - 1];
+    if (!c || !tg) return;
+    var a = art.getBoundingClientRect(), r = tg.getBoundingClientRect();
+    c.style.transform = 'translate(' + (r.left - a.left + Math.min(r.width / 2, 40)) + 'px,' + (r.top - a.top + r.height * 0.6) + 'px)';
+  }
+  function logo(a) { var t = box.querySelector('.pd-tab[data-app="' + a + '"] svg'); return t ? t.outerHTML : ''; }
+  function drawList() {
+    list.innerHTML = APPS[app].steps.map(function (s, i) {
+      return '<li><button type="button" data-i="' + i + '"><span class="n">' + (i + 1) + '</span><span><b>' + s[0] + '</b><span class="d">' + s[1] + '</span></span></button></li>';
+    }).join('');
+  }
+  function show(i) {
+    var st = APPS[app].steps;
+    idx = i;
+    [].forEach.call(list.children, function (li, k) {
+      li.className = k === i ? 'on' : (k < i ? 'done' : '');
+      var b = li.firstChild; if (k === i) { b.setAttribute('aria-current', 'step'); } else { b.removeAttribute('aria-current'); }
+    });
+    head.innerHTML = logo(app) + APPS[app].name + '<span>Langkah ' + (i + 1) + ' dari ' + st.length + '</span>';
+    art.innerHTML = st[i][2]() + CURSOR;
+    pointAt();
+    cap.textContent = st[i][0];
+    // mulai ulang garis progres langkah aktif
+    box.classList.remove('run'); void box.offsetWidth; if (playing && visible) box.classList.add('run');
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!playing || !visible) { box.classList.remove('run'); return; }
+    timer = setTimeout(function () { show((idx + 1) % APPS[app].steps.length); schedule(); }, MS);
+  }
+  function setPlaying(p) {
+    playing = p;
+    playBtn.textContent = p ? 'Jeda' : 'Putar';
+    playBtn.setAttribute('aria-pressed', String(!p));
+    show(idx); schedule();
+  }
+  function pick(a) {
+    app = a;
+    tabsEl.forEach(function (t) {
+      var on = t.getAttribute('data-app') === a;
+      t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+    });
+    note.innerHTML = APPS[a].note || ''; note.hidden = !APPS[a].note;
+    drawList(); show(0); schedule();
+  }
+
+  tabsEl.forEach(function (t, k) {
+    t.addEventListener('click', function () { pick(t.getAttribute('data-app')); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      var n = tabsEl[(k + d + tabsEl.length) % tabsEl.length];
+      n.focus(); pick(n.getAttribute('data-app'));
+    });
+  });
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-i]');
+    if (b) { playing = false; playBtn.textContent = 'Putar'; playBtn.setAttribute('aria-pressed', 'true'); show(+b.getAttribute('data-i')); schedule(); }
+  });
+  playBtn.addEventListener('click', function () { setPlaying(!playing); });
+  window.addEventListener('resize', function () { var c = art.querySelector('.mk-cur'); if (c) { c.style.transition = 'none'; } pointAtNow(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { visible = e.isIntersecting; if (visible) show(idx); schedule(); });
+    }).observe(box);
+  }
+  pick('claude');
+  if (!playing) { playBtn.textContent = 'Putar'; playBtn.setAttribute('aria-pressed', 'true'); }
+})();
+</script>
+<script>
+{
+const wire=(dlgId,openId,closeId)=>{
+ const dlg=document.getElementById(dlgId),open=document.getElementById(openId),close=document.getElementById(closeId);
+ if(!dlg||!open||!close)return;
+ const show=()=>{dlg.hidden=false;close.focus()};
+ const hide=()=>{dlg.hidden=true;open.focus()};
+ open.addEventListener('click',show);close.addEventListener('click',hide);
+ dlg.addEventListener('click',e=>{if(e.target===dlg)hide()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)hide()});
+};
+wire('moreDlg','moreBtn','moreClose');
+wire('discDlg','discBtn','discClose');
+}
+</script>
+</body>
+</html>
