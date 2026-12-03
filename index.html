@@ -804,5 +804,29 @@ wire('moreDlg','moreBtn','moreClose');
 wire('discDlg','discBtn','discClose');
 }
 </script>
+<script>
+/* Penghitung kunjungan: kirim satu sinyal ke Google Sheet milik pemilik halaman (tanpa cookie) */
+(function () {
+  try {
+    if (!/github\.io$|script\.google|googleusercontent/.test(location.hostname)) return;
+    var q = new URLSearchParams(location.search);
+    var r = '';
+    try { r = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    var d = {
+      site: 'brd-prd-skill-guide',
+      ref: q.get('ref') || q.get('utm_source') || '',
+      referrer: r || 'langsung',
+      device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'HP/tablet' : 'Laptop/desktop',
+      width: screen.width,
+      lang: navigator.language || '',
+      path: location.pathname
+    };
+    var u = 'https://script.google.com/macros/s/AKfycbwZMkp2LoZVKlfGB6rKd5mNaDT_ASjzefuev4NNa6C8stU4riRrtjvoQfRMUKBIT0fw/exec';
+    var b = JSON.stringify(d);
+    if (navigator.sendBeacon && navigator.sendBeacon(u, new Blob([b], { type: 'text/plain' }))) return;
+    fetch(u, { method: 'POST', mode: 'no-cors', body: b, keepalive: true });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
